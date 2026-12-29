@@ -1,0 +1,35 @@
+<?php
+
+namespace App\Models;
+
+use App\Models\Concerns\HasSlug;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\HtmlString;
+use Illuminate\Support\Str;
+
+#[Fillable(['title', 'label', 'date', 'summary', 'body', 'picture', 'picture_text', 'link', 'link_text', 'published'])]
+class Post extends Model
+{
+    use HasSlug;
+
+    protected function casts(): array
+    {
+        return ['date' => 'date', 'published' => 'boolean'];
+    }
+
+    // What visitors may see, newest first.
+    public static function published()
+    {
+        return static::where('published', true)->orderByDesc('date')->orderBy('title');
+    }
+
+    // Turns the Markdown you write into HTML. Any HTML typed in the text is removed.
+    public function html(): HtmlString
+    {
+        return new HtmlString(Str::markdown($this->body, [
+            'html_input' => 'strip',
+            'allow_unsafe_links' => false,
+        ]));
+    }
+}
