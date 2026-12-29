@@ -52,4 +52,5 @@ textarea { resize: vertical; }
 .danger, .error { color: var(--red); font-weight: 700; }
 .error { margin-top: 6px; }
 main > .error { margin: 0 0 22px; }
+.local { margin-bottom: 24px; }
 .saved { margin-bottom: 22px; padding: 12px 16px; border-radius: 8px; background: #e4f3ea; color: var(--green-dark); font-weight: 700; }

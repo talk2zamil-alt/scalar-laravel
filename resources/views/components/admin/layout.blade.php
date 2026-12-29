@@ -32,6 +32,13 @@
     @if ($errors->any() && auth()->check())
       <p class="error" role="alert">Not saved yet. Please check the lines in red.</p>
     @endif
+    @if (auth()->check() && app()->isLocal())
+      <p class="help local">
+        This dashboard is on your computer. To put your changes on
+        {{ config('scalar.site') }}, run <code>php artisan site:save</code>, then commit
+        and sync.
+      </p>
+    @endif
     {{ $slot }}
   </main>
 </body>

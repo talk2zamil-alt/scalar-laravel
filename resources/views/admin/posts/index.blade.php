@@ -7,7 +7,7 @@
     @forelse ($posts as $post)
       <li>
         <a href="/admin/posts/{{ $post->id }}/edit">{{ $post->title }}</a>
-        <strong>{{ $post->published ? 'On the website' : 'Draft' }}</strong>
+        <strong>{{ $post->published ? 'Published' : 'Draft' }}</strong>
       </li>
     @empty
       <li>No posts yet.</li>

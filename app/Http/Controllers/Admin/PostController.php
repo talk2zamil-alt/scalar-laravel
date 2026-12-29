@@ -89,7 +89,7 @@ class PostController extends Controller
     private function message(Post $post): string
     {
         return $post->published
-            ? "$post->title is on the website."
+            ? "$post->title is saved and published."
             : "$post->title is saved as a draft. Visitors can't see it.";
     }
 }

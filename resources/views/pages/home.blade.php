@@ -63,6 +63,21 @@
     </div>
   </section>
 
+  <section class="wide section">
+    <h2>Change your website yourself</h2>
+    <p class="lead">
+      We can build your website with a private dashboard. You log in, change a
+      price or write a post, and press Save. This is the one we built for
+      Scalar.
+    </p>
+    <div class="dashboard-picture">
+      <x-browser>
+        <img src="/images/scalar-dashboard.jpg" width="1600" height="1000" loading="lazy" alt="Scalar's dashboard, with a list of services, their prices and links to change them">
+      </x-browser>
+    </div>
+    <x-whatsapp-link class="button button-line" message="Hello Scalar, I want a website with my own dashboard.">Ask for a dashboard</x-whatsapp-link>
+  </section>
+
   <div class="soft">
     <section class="wide section">
       <h2>What we do, and what it costs</h2>

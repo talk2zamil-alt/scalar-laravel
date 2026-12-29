@@ -194,6 +194,10 @@ details[open] summary::after { content: "\2212"; }
 .demo h3 { margin: 20px 0 8px; }
 .demo p { margin: 0; }
 
+/* The dashboard picture on the home page */
+.dashboard-picture { margin: clamp(28px, 4vw, 60px) 0 36px; }
+.dashboard-picture .browser { border: 1px solid var(--line); }
+
 /* About page */
 .about, .agency { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px clamp(32px, 6vw, 110px); }
 .about .lead { margin-top: 0; margin-bottom: 1em; }
@@ -235,9 +239,9 @@ details[open] summary::after { content: "\2212"; }
 .footer nav a { padding: 10px 0; }
 .footer p { margin: 0; }
 
-/* The WhatsApp button that stays on screen */
+/* The WhatsApp button that stays on screen. It sits above Netlify's badge. */
 .floating {
-  position: fixed; right: 20px; bottom: 24px; z-index: 25;
+  position: fixed; right: 20px; bottom: 92px; z-index: 25;
   display: inline-flex; align-items: center; gap: 10px;
   min-height: 56px; padding: 0 22px; border-radius: 28px;
   background: #25d366; color: #06210f; font-weight: 700; text-decoration: none;
@@ -342,7 +346,8 @@ details[open] summary::after { content: "\2212"; }
   .about-top h1 { font-size: min(9.3vw, 3rem); }
   .about-top .about, .agency { gap: 18px; }
   .agency p { color: var(--quiet); }
-  .agency .button, .demo + .button { width: 100%; }
+  .agency .button, .demo + .button, .dashboard-picture + .button { width: 100%; }
+  .dashboard-picture { margin: 24px 0; }
   .dark .ruled p { color: inherit; }
   /* The buttons above already show these pictures. */
   .demo { gap: 0; margin: 28px 0 24px; }
@@ -397,7 +402,7 @@ details[open] summary::after { content: "\2212"; }
   .footer nav a { display: flex; align-items: center; min-height: 46px; padding: 0; text-decoration: none; }
 
   .floating span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .floating { right: 16px; bottom: 24px; width: 58px; height: 58px; padding: 0; justify-content: center; border-radius: 50%; }
+  .floating { right: 16px; bottom: 92px; width: 58px; height: 58px; padding: 0; justify-content: center; border-radius: 50%; }
   .floating svg { width: 30px; height: 30px; }
 }
 

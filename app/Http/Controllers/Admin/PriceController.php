@@ -20,7 +20,7 @@ class PriceController extends Controller
     {
         $price = $service->prices()->create($this->check($request));
 
-        return redirect('/admin/services')->with('saved', "$price->name is on the website.");
+        return redirect('/admin/services')->with('saved', "$price->name is saved.");
     }
 
     public function edit(Price $price)

@@ -3,6 +3,12 @@
 // The words and details of the website that rarely change.
 // Services, prices and work posts are in the database.
 return [
+    // The address of the live website. "php artisan site:save" uses it in links and for Google.
+    'site' => 'https://scalar.ng',
+
+    // Where "php artisan site:save" puts the files for Netlify.
+    'save_to' => base_path('live/website'),
+
     // Your real number goes in the .env file as WHATSAPP_NUMBER,
     // because GitHub is public. This one is fake.
     'whatsapp' => env('WHATSAPP_NUMBER', '2340000000000'),
@@ -18,7 +24,7 @@ return [
     ],
 
     // Shown under the first screen.
-    'platforms' => ['WordPress', 'Next.js', 'WhatsApp', 'Google Sheets', 'Google Gemini', 'Make', 'Supabase'],
+    'platforms' => ['WordPress', 'Laravel', 'Next.js', 'WhatsApp', 'Google Sheets', 'Google Gemini', 'Make', 'Supabase'],
 
     // What Scalar stands for. Shown on the About page.
     'promises' => [
@@ -40,7 +46,7 @@ return [
         ],
     ],
     'tools' => [
-        ['job' => 'Websites', 'names' => 'WordPress and Next.js'],
+        ['job' => 'Websites', 'names' => 'WordPress, Laravel and Next.js'],
         ['job' => 'Automation', 'names' => 'Google Gemini, Make, Supabase and Google Sheets'],
         ['job' => 'Video', 'names' => 'AI animation'],
         ['job' => 'Ads', 'names' => 'Meta (Facebook and Instagram) and Google'],
@@ -73,6 +79,10 @@ return [
         [
             'question' => 'How long does a website take?',
             'answer' => 'A booking website is ready 2 weeks after you send your words and photos. For anything bigger, the date is in your written plan.',
+        ],
+        [
+            'question' => 'Can I change the website myself?',
+            'answer' => 'Yes, if you want to. WordPress comes with its own dashboard. We can also build a private one with Laravel for your website, where you log in to change things like prices, services and posts. Tell us what you want to change, and your written plan will show what it costs.',
         ],
         [
             'question' => 'What kinds of business do you work with?',

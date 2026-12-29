@@ -24,7 +24,7 @@ class ServiceController extends Controller
     {
         $service = Service::create($this->check($request));
 
-        return redirect('/admin/services')->with('saved', "$service->title is on the website.");
+        return redirect('/admin/services')->with('saved', "$service->title is saved.");
     }
 
     public function edit(Service $service)

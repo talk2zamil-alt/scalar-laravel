@@ -21,7 +21,7 @@ class ServiceSeeder extends Seeder
                 'slug' => 'websites',
                 'note' => 'You pay half at the start and half when it is ready. Hosting, your web address and later changes are not in these prices. Their costs are written in your plan before you pay anything.',
                 'title' => 'Websites',
-                'text' => 'A fast website that works well on a phone and gives every visitor a clear next step: book, order or send you a message. Built with WordPress or custom code.',
+                'text' => 'A fast website that works well on a phone and gives every visitor a clear next step: book, order or send you a message. Built with WordPress or Laravel, with a dashboard if you want to change it yourself.',
                 'points' => ['Landing pages', 'Business websites', 'Booking websites', 'Online stores'],
                 'proof_text' => 'See our demo booking website',
                 'proof_link' => '/work/spice-route-kitchen',

@@ -1,0 +1,11 @@
+# How Netlify publishes the website. It only uses the "live" folder,
+# which "php artisan site:save" fills. The dashboard stays on your computer.
+[build]
+  base = "live"
+  publish = "website"
+  command = "bash add-number.sh"
+  # Skip the build (and save credits) when nothing in "live" changed.
+  ignore = "test \"$CACHED_COMMIT_REF\" != \"$COMMIT_REF\" && git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . || exit 1"
+
+[build.processing.html]
+  pretty_urls = true
