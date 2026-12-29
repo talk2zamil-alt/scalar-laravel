@@ -21,7 +21,7 @@
         <div class="browser">
           <div class="browser-bar">
             <i></i><i></i><i></i>
-            <span>{{ parse_url($post->link, PHP_URL_HOST) }}</span>
+            <span>{{ parse_url($post->link, PHP_URL_HOST) ?? parse_url(config('scalar.site'), PHP_URL_HOST).rtrim($post->link, '/') }}</span>
             <button type="button" data-pause aria-label="Stop the moving pictures">
               <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
                 <path class="when-moving" d="M8 5v14M16 5v14" />

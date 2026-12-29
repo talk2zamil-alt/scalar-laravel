@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\Post;
+use Database\Seeders\WestluxPostSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
@@ -103,5 +104,20 @@ class SaveWebsiteTest extends TestCase
         $this->artisan('site:save')
             ->expectsOutputToContain('links to /work/spice-route-kitchen')
             ->assertFailed();
+    }
+
+    public function test_the_westlux_preview_is_saved_but_kept_out_of_google(): void
+    {
+        $this->seed(WestluxPostSeeder::class); // a second time must not add a second post
+        $this->assertSame(1, Post::where('title', 'Westlux Originals')->count());
+
+        $this->artisan('site:save')->assertSuccessful();
+
+        $this->assertStringContainsString('noindex', File::get("$this->folder/westlux/index.html"));
+        $this->assertStringNotContainsString('scalar.ng/westlux/', File::get("$this->folder/sitemap.xml"));
+        $this->assertStringContainsString('data-link="/westlux/"', File::get("$this->folder/index.html"));
+
+        // Nobody can send an order or a message from the preview.
+        $this->assertDoesNotMatchRegularExpression('/<form|fetch\(|wa\.me|\d{10}/', File::get("$this->folder/westlux/store.js").File::get("$this->folder/westlux/index.html"));
     }
 }

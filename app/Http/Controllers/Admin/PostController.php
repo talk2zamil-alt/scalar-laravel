@@ -68,13 +68,14 @@ class PostController extends Controller
             'summary' => ['required', 'string', 'max:300'],
             'body' => ['required', 'string', 'max:30000'],
             'picture_text' => ['nullable', 'string', 'max:200'],
-            'link' => ['nullable', 'url:http,https', 'max:200'],
+            'link' => ['nullable', 'regex:~^(https?://[^\s/]+|/[a-z0-9-])\S*$~i', 'max:200'],
             'link_text' => ['nullable', 'string', 'max:40'],
             'published' => ['required', 'boolean'],
             'business' => ['nullable', 'string', 'max:30'],
             ...array_fill_keys(self::PICTURES, ['nullable', 'file', 'mimes:jpg,png,webp', 'max:2048']),
         ], [
             ...array_fill_keys(array_map(fn ($name) => "$name.*", self::PICTURES), 'Use a JPG, PNG or WebP picture of 2 MB or less.'),
+            'link.regex' => 'Start the address with https://, or with / for a page on this website.',
         ]);
 
         foreach (self::PICTURES as $name) {

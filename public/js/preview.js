@@ -57,7 +57,7 @@ document.querySelectorAll('[data-preview]').forEach((preview) => {
 
     screen.querySelector('iframe')?.remove();
     const frame = document.createElement('iframe');
-    frame.title = `${title}, the real website`;
+    frame.title = `${title}, the website`;
     frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-forms allow-popups');
     frame.src = link;
     screen.append(frame);

@@ -102,7 +102,8 @@ class SaveWebsite extends Command
             $files[$name] = File::get(public_path($name));
         }
 
-        foreach (['fonts', 'images'] as $folder) {
+        // "westlux" is the small copy of the Westlux store that opens in the preview.
+        foreach (array_filter(['fonts', 'images', 'westlux'], fn ($name) => is_dir(public_path($name))) as $folder) {
             foreach (File::allFiles(public_path($folder)) as $file) {
                 $name = str_replace('\\', '/', $file->getRelativePathname());
                 $files["$folder/$name"] = $file->getContents();
@@ -145,7 +146,7 @@ class SaveWebsite extends Command
         $number = substr(preg_replace('/\D/', '', $realNumber), -10);
 
         foreach ($files as $name => $text) {
-            if (! preg_match('/\.(html|xml|txt|css)$/', $name)) {
+            if (! preg_match('/\.(html|xml|txt|css|js)$/', $name)) {
                 continue;
             }
 

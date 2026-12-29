@@ -113,6 +113,7 @@ a { color: inherit; text-underline-offset: 4px; }
 @keyframes scroll-site { to { transform: translateY(min(0px, calc(-100% + 100cqh))); } }
 .browser-bar button { display: none; place-items: center; width: 44px; height: 44px; margin: -8px -8px -8px auto; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
 .preview.moves .browser-bar button { display: grid; }
+.browser-bar button:focus-visible { outline-offset: -4px; }
 .preview button svg, .preview-full svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .preview.paused .when-moving, .preview:not(.paused) .when-paused { display: none; }
 .preview-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: clamp(24px, 2.4vw, 36px); padding-right: 25%; }

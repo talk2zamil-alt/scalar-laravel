@@ -142,7 +142,7 @@ class DashboardTest extends TestCase
         // Without the two long pictures, it is only on the Work page.
         $this->actingAs($this->owner())->post('/admin/posts', $post);
         $new = Post::firstWhere('slug', 'new-shop');
-        $this->get('/')->assertDontSee('Fashion')->assertDontSee('data-pick', false);
+        $this->get('/')->assertDontSee('Fashion');
 
         $this->put("/admin/posts/$new->id", $post + [
             'computer_picture' => UploadedFile::fake()->image('computer.png', 1280, 4000),
@@ -150,6 +150,11 @@ class DashboardTest extends TestCase
         ])->assertRedirect('/admin/posts');
 
         $this->get('/')->assertSee('Fashion')->assertSee('Restaurant')->assertSee($new->refresh()->phone_picture);
+
+        // A page on our own website can be the link, but not just any text.
+        $this->put("/admin/posts/$new->id", ['link' => '/westlux/'] + $post)->assertSessionHasNoErrors();
+        $this->put("/admin/posts/$new->id", ['link' => 'javascript:alert(1)'] + $post)->assertSessionHasErrors('link');
+        $this->put("/admin/posts/$new->id", ['link' => '//shop.example.com'] + $post)->assertSessionHasErrors('link');
 
         // Deleting the post deletes its pictures too.
         $this->delete("/admin/posts/$new->id");

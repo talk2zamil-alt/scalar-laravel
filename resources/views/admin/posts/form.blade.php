@@ -17,7 +17,7 @@
     @endif
     <x-admin.field name="picture" :label="$post->picture ? 'Change the picture' : 'Picture'" type="file" accept="image/jpeg,image/png,image/webp" help="JPG, PNG or WebP, up to 2 MB." />
     <x-admin.field name="picture_text" label="What is in the picture" help="For people who cannot see it." :value="$post->picture_text" />
-    <x-admin.field name="link" label="Address of the finished website" help="You can leave this empty. Start it with https://" type="url" :value="$post->link" />
+    <x-admin.field name="link" label="Address of the finished website" help="You can leave this empty. Start it with https://, or with / for a page on this website." :value="$post->link" />
     <x-admin.field name="link_text" label="Words on the button" help="For example Visit the website" :value="$post->link_text" />
     <fieldset>
       <legend>Moving preview on the Home page</legend>
