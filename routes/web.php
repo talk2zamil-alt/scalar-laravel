@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\PriceController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\LoginController;
@@ -25,4 +26,5 @@ Route::middleware('auth')->prefix('admin')->group(function () {
     Route::redirect('/', '/admin/services');
     Route::resource('services', ServiceController::class)->except('show');
     Route::resource('services.prices', PriceController::class)->shallow()->except(['index', 'show']);
+    Route::resource('posts', PostController::class)->except('show');
 });
