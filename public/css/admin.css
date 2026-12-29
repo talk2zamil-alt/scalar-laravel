@@ -1,0 +1,55 @@
+/* The dashboard. The colours are the same as on the website. */
+@font-face {
+  font-family: "Schibsted Grotesk"; font-weight: 400 900; font-display: swap;
+  src: url("/fonts/schibsted-grotesk.woff2") format("woff2");
+}
+:root { --green: #0a7a43; --green-dark: #075c32; --ink: #0c1f17; --quiet: #4a5b52; --line: #d5ddd8; --red: #a8261c; color-scheme: light; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; color: var(--ink); background: #fff; font: 17px/1.5 "Schibsted Grotesk", system-ui, sans-serif; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+h1 { font-size: clamp(2rem, 5vw, 2.75rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.04em; overflow-wrap: anywhere; }
+h2 { font-size: 1.5rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
+ul { list-style: none; }
+a { color: var(--green); font-weight: 700; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0 28px; padding: 8px max(20px, 3vw); background: var(--ink); color: #fff; }
+.bar a, .bar .text { color: #fff; }
+.bar :focus-visible { outline-color: #fff; }
+.bar nav { display: flex; flex-wrap: wrap; gap: 0 24px; }
+.bar nav a { font-weight: 400; text-decoration: none; border-bottom: 3px solid transparent; }
+.bar nav a[aria-current] { font-weight: 700; border-color: #fff; }
+.bar form { margin-left: auto; }
+.logo { display: block; width: auto; height: 30px; }
+
+main { max-width: 860px; margin: auto; padding: 36px 20px 90px; }
+main > h1 { margin-bottom: 28px; }
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; }
+main > .head { margin-bottom: 28px; }
+.item { padding: 18px 0 26px; border-top: 3px solid var(--ink); }
+.rows li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 24px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.rows a { color: var(--ink); }
+.back { margin-bottom: 8px; }
+
+.narrow { max-width: 420px; }
+.field { margin-bottom: 22px; }
+label { display: block; margin-bottom: 4px; font-weight: 700; }
+.help { margin-bottom: 6px; color: var(--quiet); font-size: 0.95rem; }
+input:not([type="checkbox"], [type="hidden"]), textarea { display: block; width: 100%; min-height: 48px; padding: 10px 12px; border: 1.5px solid #8a9a91; border-radius: 8px; background: #fff; }
+textarea { resize: vertical; }
+[aria-invalid] { border-color: var(--red) !important; }
+.check { display: flex; align-items: center; gap: 12px; min-height: 44px; margin: 0; }
+.check input { flex: none; width: 22px; height: 22px; accent-color: var(--green); }
+.now { display: block; width: 320px; max-width: 100%; margin-bottom: 16px; border-radius: 8px; }
+
+.button { display: inline-flex; align-items: center; min-height: 48px; padding: 8px 24px; border: 0; border-radius: 999px; background: var(--green); color: #fff; font-weight: 700; text-decoration: none; }
+.button:hover { background: var(--green-dark); }
+.text { min-height: 44px; padding: 4px 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; }
+.delete { margin-top: 28px; padding-top: 14px; border-top: 1px solid var(--line); }
+.danger, .error { color: var(--red); font-weight: 700; }
+.error { margin-top: 6px; }
+main > .error { margin: 0 0 22px; }
+.saved { margin-bottom: 22px; padding: 12px 16px; border-radius: 8px; background: #e4f3ea; color: var(--green-dark); font-weight: 700; }
