@@ -10,7 +10,10 @@ class PageController extends Controller
 {
     public function home()
     {
-        return view('pages.home', ['services' => Service::inOrder()]);
+        return view('pages.home', [
+            'services' => Service::inOrder(),
+            'previews' => Post::withPreview()->get(),
+        ]);
     }
 
     public function services()

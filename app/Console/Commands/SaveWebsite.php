@@ -98,7 +98,7 @@ class SaveWebsite extends Command
     {
         $files = [];
 
-        foreach (['robots.txt', 'icon.svg', 'apple-icon.png', 'css/site.css'] as $name) {
+        foreach (['robots.txt', 'icon.svg', 'apple-icon.png', 'css/site.css', 'js/preview.js'] as $name) {
             $files[$name] = File::get(public_path($name));
         }
 

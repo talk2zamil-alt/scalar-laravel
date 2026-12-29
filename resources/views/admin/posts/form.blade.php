@@ -19,6 +19,13 @@
     <x-admin.field name="picture_text" label="What is in the picture" help="For people who cannot see it." :value="$post->picture_text" />
     <x-admin.field name="link" label="Address of the finished website" help="You can leave this empty. Start it with https://" type="url" :value="$post->link" />
     <x-admin.field name="link_text" label="Words on the button" help="For example Visit the website" :value="$post->link_text" />
+    <fieldset>
+      <legend>Moving preview on the Home page</legend>
+      <p class="help">Leave this empty if the work is not a website. It needs all three lines below and the address of the finished website.</p>
+      <x-admin.field name="business" label="Kind of business" help="One or two words for the button, for example Restaurant" :value="$post->business" />
+      <x-admin.field name="computer_picture" label="Long picture of the website on a computer" type="file" accept="image/jpeg,image/png,image/webp" help="{{ $post->computer_picture ? 'There is one already. Choose a file only to change it.' : 'The whole page from top to bottom, 1280 wide. JPG, PNG or WebP, up to 2 MB.' }}" />
+      <x-admin.field name="phone_picture" label="Long picture of the website on a phone" type="file" accept="image/jpeg,image/png,image/webp" help="{{ $post->phone_picture ? 'There is one already. Choose a file only to change it.' : 'The whole page from top to bottom, on a phone size. JPG, PNG or WebP, up to 2 MB.' }}" />
+    </fieldset>
     <x-admin.check name="published" label="Show this post on the website" :checked="$post->published" />
     <button class="button">Save</button>
   </form>

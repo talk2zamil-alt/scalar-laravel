@@ -9,6 +9,9 @@ use Illuminate\Support\Facades\Storage;
 
 class PostController extends Controller
 {
+    // A post can have three pictures: the main one, and two for the moving preview.
+    private const PICTURES = ['picture', 'computer_picture', 'phone_picture'];
+
     public function index()
     {
         return view('admin.posts.index', ['posts' => Post::orderByDesc('date')->get()]);
@@ -33,11 +36,13 @@ class PostController extends Controller
 
     public function update(Request $request, Post $post)
     {
-        $oldPicture = $post->picture;
+        $oldPictures = $post->only(self::PICTURES);
         $post->update($this->check($request));
 
-        if ($post->picture !== $oldPicture) {
-            $this->deletePicture($oldPicture);
+        foreach ($oldPictures as $name => $oldPicture) {
+            if ($oldPicture !== $post->$name) {
+                $this->deletePicture($oldPicture);
+            }
         }
 
         return redirect('/admin/posts')->with('saved', $this->message($post));
@@ -46,7 +51,10 @@ class PostController extends Controller
     public function destroy(Post $post)
     {
         $post->delete();
-        $this->deletePicture($post->picture);
+
+        foreach (self::PICTURES as $name) {
+            $this->deletePicture($post->$name);
+        }
 
         return redirect('/admin/posts')->with('saved', "$post->title is deleted.");
     }
@@ -59,20 +67,23 @@ class PostController extends Controller
             'date' => ['required', 'date'],
             'summary' => ['required', 'string', 'max:300'],
             'body' => ['required', 'string', 'max:30000'],
-            'picture' => ['nullable', 'file', 'mimes:jpg,png,webp', 'max:2048'],
             'picture_text' => ['nullable', 'string', 'max:200'],
             'link' => ['nullable', 'url:http,https', 'max:200'],
             'link_text' => ['nullable', 'string', 'max:40'],
             'published' => ['required', 'boolean'],
+            'business' => ['nullable', 'string', 'max:30'],
+            ...array_fill_keys(self::PICTURES, ['nullable', 'file', 'mimes:jpg,png,webp', 'max:2048']),
         ], [
-            'picture.*' => 'Use a JPG, PNG or WebP picture of 2 MB or less.',
+            ...array_fill_keys(array_map(fn ($name) => "$name.*", self::PICTURES), 'Use a JPG, PNG or WebP picture of 2 MB or less.'),
         ]);
 
-        // Keep the old picture when no new one was chosen.
-        unset($details['picture']);
+        foreach (self::PICTURES as $name) {
+            // Keep the old picture when no new one was chosen.
+            unset($details[$name]);
 
-        if ($request->hasFile('picture')) {
-            $details['picture'] = '/storage/'.$request->file('picture')->store('posts', 'public');
+            if ($request->hasFile($name)) {
+                $details[$name] = '/storage/'.$request->file($name)->store('posts', 'public');
+            }
         }
 
         return $details;

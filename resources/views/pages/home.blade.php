@@ -17,6 +17,14 @@
 <x-layout>
   <x-hero />
 
+  @if ($previews->isNotEmpty())
+    <section class="green">
+      <div class="wide showcase">
+        <x-preview :posts="$previews" details />
+      </div>
+    </section>
+  @endif
+
   <section class="wide platforms">
     <h2>Platforms we work with</h2>
     <ul>

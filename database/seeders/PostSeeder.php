@@ -24,6 +24,9 @@ class PostSeeder extends Seeder
             'link' => 'https://spice-route-next.vercel.app',
             'link_text' => 'Try the demo',
             'published' => true,
+            'business' => 'Restaurant',
+            'computer_picture' => '/images/spice-route-computer.webp',
+            'phone_picture' => '/images/spice-route-phone.webp',
             'body' => <<<'TEXT'
                 We built Spice Route Kitchen to show what a booking website can do. The restaurant does not exist, so feel free to filter the menu, ask the assistant a question and send a test booking.
 

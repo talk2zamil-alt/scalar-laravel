@@ -5,7 +5,9 @@
     <p class="post-info">
       {{ $post->label }}, <time datetime="{{ $post->date->toDateString() }}">{{ $post->date->format('j F Y') }}</time>
     </p>
-    @if ($post->picture)
+    @if ($post->hasPreview())
+      <x-preview :posts="[$post]" />
+    @elseif ($post->picture)
       <img class="post-picture" src="{{ $post->picture }}" alt="{{ $post->picture_text }}">
     @endif
     <div class="post-text">{{ $post->html() }}</div>

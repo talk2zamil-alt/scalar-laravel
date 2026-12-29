@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\HtmlString;
 use Illuminate\Support\Str;
 
-#[Fillable(['title', 'label', 'date', 'summary', 'body', 'picture', 'picture_text', 'link', 'link_text', 'published'])]
+#[Fillable(['title', 'label', 'date', 'summary', 'body', 'picture', 'picture_text', 'link', 'link_text', 'published', 'business', 'computer_picture', 'phone_picture'])]
 class Post extends Model
 {
     use HasSlug;
@@ -22,6 +22,18 @@ class Post extends Model
     public static function published()
     {
         return static::where('published', true)->orderByDesc('date')->orderBy('title');
+    }
+
+    // Work that has everything the moving preview on the website needs.
+    public static function withPreview()
+    {
+        return static::published()->whereNotNull(['link', 'computer_picture', 'phone_picture']);
+    }
+
+    // Can this post be shown in the preview?
+    public function hasPreview(): bool
+    {
+        return $this->link && $this->computer_picture && $this->phone_picture;
     }
 
     // Turns the Markdown you write into HTML. Any HTML typed in the text is removed.

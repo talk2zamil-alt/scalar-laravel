@@ -130,4 +130,29 @@ class DashboardTest extends TestCase
         $this->post('/login', ['email' => 'owner@example.com', 'password' => 'a-long-password']);
         $this->assertAuthenticated();
     }
+
+    public function test_a_website_with_both_long_pictures_joins_the_preview(): void
+    {
+        Storage::fake('public');
+        $post = [
+            'title' => 'New shop', 'label' => 'Website', 'date' => '2027-01-05', 'summary' => 'A shop.', 'body' => 'Hello',
+            'link' => 'https://shop.example.com', 'business' => 'Fashion', 'published' => '1',
+        ];
+
+        // Without the two long pictures, it is only on the Work page.
+        $this->actingAs($this->owner())->post('/admin/posts', $post);
+        $new = Post::firstWhere('slug', 'new-shop');
+        $this->get('/')->assertDontSee('Fashion')->assertDontSee('data-pick', false);
+
+        $this->put("/admin/posts/$new->id", $post + [
+            'computer_picture' => UploadedFile::fake()->image('computer.png', 1280, 4000),
+            'phone_picture' => UploadedFile::fake()->image('phone.png', 390, 4000),
+        ])->assertRedirect('/admin/posts');
+
+        $this->get('/')->assertSee('Fashion')->assertSee('Restaurant')->assertSee($new->refresh()->phone_picture);
+
+        // Deleting the post deletes its pictures too.
+        $this->delete("/admin/posts/$new->id");
+        $this->assertSame([], Storage::disk('public')->allFiles());
+    }
 }
