@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\PriceController;
 use App\Http\Controllers\Admin\ServiceController;
 use App\Http\Controllers\LoginController;
 use App\Http\Controllers\PageController;
@@ -22,5 +23,6 @@ Route::post('/logout', [LoginController::class, 'logout'])->middleware('auth');
 // The dashboard. "auth" sends everyone who is not logged in to /login.
 Route::middleware('auth')->prefix('admin')->group(function () {
     Route::redirect('/', '/admin/services');
-    Route::resource('services', ServiceController::class)->only('index');
+    Route::resource('services', ServiceController::class)->except('show');
+    Route::resource('services.prices', PriceController::class)->shallow()->except(['index', 'show']);
 });
