@@ -33,6 +33,28 @@
     </div>
   </section>
 
+  <section class="wide section about">
+    <div>
+      <h2>What we do</h2>
+      <ul class="links">
+        @foreach ($services as $service)
+          <li><a href="/services#{{ $service->slug }}">{{ $service->title }}</a></li>
+        @endforeach
+      </ul>
+    </div>
+    <div>
+      <h2>What we work with</h2>
+      <dl class="tools">
+        @foreach (config('scalar.tools') as $tool)
+          <div>
+            <dt>{{ $tool['job'] }}</dt>
+            <dd>{{ $tool['names'] }}</dd>
+          </div>
+        @endforeach
+      </dl>
+    </div>
+  </section>
+
   <x-steps />
 
   <x-founder />

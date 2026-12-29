@@ -4,7 +4,7 @@
     <p class="lead">
       Scalar builds websites and automation for businesses across Nigeria.
       Your website can answer questions, take bookings and keep the records
-      while you get on with your day.
+      while you get on with your day. Websites cost {{ lcfirst(App\Models\Service::lowestPrice('websites')) }}.
     </p>
     <div class="buttons">
       <x-whatsapp-link>Get a price on WhatsApp</x-whatsapp-link>

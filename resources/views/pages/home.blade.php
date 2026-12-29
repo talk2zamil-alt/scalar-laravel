@@ -63,6 +63,37 @@
     </div>
   </section>
 
+  <div class="soft">
+    <section class="wide section">
+      <h2>What we do, and what it costs</h2>
+      <p class="lead">
+        Take one service or all of them. You get an exact price in writing
+        before any work starts.
+      </p>
+      <ul class="service-list">
+        @foreach ($services->where('extra', false) as $service)
+          <li>
+            <h3><a href="/services#{{ $service->slug }}">{{ $service->title }}</a></h3>
+            <div>
+              <strong>{{ $service->priceLabel() }}</strong>
+              <p>{{ $service->text }}</p>
+            </div>
+            <x-whatsapp-link class="button button-line button-small" :message="$service->message">Ask about this</x-whatsapp-link>
+          </li>
+        @endforeach
+      </ul>
+      @if ($services->contains('extra', true))
+        <p class="also">
+          We also run
+          @foreach ($services->where('extra', true) as $service)
+            {{ $loop->first ? '' : 'and' }} <a href="/services#{{ $service->slug }}">{{ $service->title }}</a>
+          @endforeach
+          when you want more people to see your website.
+        </p>
+      @endif
+    </section>
+  </div>
+
   <section class="wide section agency">
     <div>
       <h2>One agency for the website and the work behind it</h2>
@@ -82,4 +113,6 @@
   </section>
 
   <x-steps />
+
+  <x-questions />
 </x-layout>
