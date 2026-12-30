@@ -1,6 +1,6 @@
 @php
   $demoParts = [
-    ['menu', 'Pick from the menu', 'Dishes and prices in naira, sorted by dinner, brunch and drinks.'],
+    ['menu', 'Pick from the menu', 'Dishes with photos and prices in naira, sorted by dinner, brunch and drinks.'],
     ['chat', 'Ask the assistant', 'It suggests dishes for your budget and gets a booking ready.'],
     ['book', 'Book a table', 'Each booking goes to an email and a Google Sheet.'],
   ];
@@ -37,8 +37,8 @@
   <section class="wide section">
     <h2>Test the demo like a customer</h2>
     <p class="lead">
-      Spice Route Kitchen is not a real restaurant. We built it so you can try
-      everything before you order a website.
+      Spice Route Kitchen is not a real restaurant. We built it so you can
+      try one before you order a website.
     </p>
     <ul class="demo">
       @foreach ($demoParts as [$id, $title, $text])
@@ -75,14 +75,9 @@
     <h2>Change your website yourself</h2>
     <p class="lead">
       We can build your website with a private dashboard. You log in, change a
-      price or write a post, and press Save. This is the one we built for
-      Scalar.
+      price or check a booking, and press Save. These are three we built.
     </p>
-    <div class="dashboard-picture">
-      <x-browser>
-        <img src="/images/scalar-dashboard.jpg" width="1600" height="1000" loading="lazy" alt="Scalar's dashboard, with a list of services, their prices and links to change them">
-      </x-browser>
-    </div>
+    <x-dashboard-slides />
     <x-whatsapp-link class="button button-line" message="Hello Scalar, I want a website with my own dashboard.">Ask for a dashboard</x-whatsapp-link>
   </section>
 

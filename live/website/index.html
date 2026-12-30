@@ -11,7 +11,7 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-icon.png">
   <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/css/site.css?v=1798579916">
+  <link rel="stylesheet" href="/css/site.css?v=1798588839">
 
   
   <meta property="og:site_name" content="Scalar">
@@ -215,7 +215,7 @@
       </div>
               <div class="showcase-text">
           <h2>Spice Route Kitchen</h2>
-          <p><strong>Demo website.</strong> A booking website with an AI assistant. The restaurant is not real, so you can test everything yourself.</p>
+          <p><strong>Demo website.</strong> A booking website with an AI assistant and a dashboard for the owner. The restaurant is not real, so you can send a test booking.</p>
           <div class="card-links">
             <a href="/work/spice-route-kitchen/">See how we built it</a>
             <a class="want"
@@ -303,14 +303,14 @@
   <section class="wide section">
     <h2>Test the demo like a customer</h2>
     <p class="lead">
-      Spice Route Kitchen is not a real restaurant. We built it so you can try
-      everything before you order a website.
+      Spice Route Kitchen is not a real restaurant. We built it so you can
+      try one before you order a website.
     </p>
     <ul class="demo">
               <li>
           <img src="/images/screen-menu.jpg" width="900" height="720" loading="lazy" alt="">
           <h3>Pick from the menu</h3>
-          <p>Dishes and prices in naira, sorted by dinner, brunch and drinks.</p>
+          <p>Dishes with photos and prices in naira, sorted by dinner, brunch and drinks.</p>
         </li>
               <li>
           <img src="/images/screen-chat.jpg" width="900" height="720" loading="lazy" alt="">
@@ -376,17 +376,66 @@
     <h2>Change your website yourself</h2>
     <p class="lead">
       We can build your website with a private dashboard. You log in, change a
-      price or write a post, and press Save. This is the one we built for
-      Scalar.
+      price or check a booking, and press Save. These are three we built.
     </p>
-    <div class="dashboard-picture">
-      <div class="browser">
+    <div class="slides" data-slides>
+  <div class="chips" role="group" aria-label="Choose a dashboard" hidden>
+          <button type="button" data-slide="0" aria-pressed="true">Scalar</button>
+          <button type="button" data-slide="1" aria-pressed="false">Clothing store</button>
+          <button type="button" data-slide="2" aria-pressed="false">Restaurant</button>
+      </div>
+
+  <div class="slides-row" tabindex="0" role="region" aria-label="Dashboards we built">
+          <figure class="slide">
+        <div class="browser">
   <div class="browser-bar">
     <i></i><i></i><i></i>
       </div>
-  <img src="/images/scalar-dashboard.jpg" width="1600" height="1000" loading="lazy" alt="Scalar's dashboard, with a list of services, their prices and links to change them">
+  <picture>
+            <source media="(max-width: 640px)" srcset="/images/scalar-dashboard-phone.jpg" width="780" height="980">
+            <img src="/images/scalar-dashboard.jpg" width="1600" height="1000" loading="lazy" alt="Scalar&#039;s dashboard, with a list of services, their prices and links to change them">
+          </picture>
 </div>
-    </div>
+        <figcaption><strong>Our own website.</strong> Change services and prices, and write work posts.</figcaption>
+      </figure>
+          <figure class="slide">
+        <div class="browser">
+  <div class="browser-bar">
+    <i></i><i></i><i></i>
+      </div>
+  <picture>
+            <source media="(max-width: 640px)" srcset="/images/westlux-dashboard-phone.jpg" width="780" height="980">
+            <img src="/images/westlux-dashboard.jpg" width="1600" height="1000" loading="lazy" alt="The Westlux dashboard, with sample orders by day, the latest orders and the sizes that are running low">
+          </picture>
+</div>
+        <figcaption><strong>Westlux Originals, opening soon.</strong> Follow orders, count stock, and change products and delivery fees. The orders in this picture are samples.</figcaption>
+      </figure>
+          <figure class="slide">
+        <div class="browser">
+  <div class="browser-bar">
+    <i></i><i></i><i></i>
+      </div>
+  <picture>
+            <source media="(max-width: 640px)" srcset="/images/spice-route-owner-phone.jpg" width="780" height="980">
+            <img src="/images/spice-route-owner.jpg" width="1600" height="1000" loading="lazy" alt="The Spice Route Kitchen dashboard, with guests expected today, requests waiting for an answer and sample bookings">
+          </picture>
+</div>
+        <figcaption><strong>Spice Route Kitchen, our demo.</strong> Confirm bookings, and change the menu, opening hours and page words. The bookings in this picture are samples.</figcaption>
+      </figure>
+      </div>
+
+  <div class="slides-move" hidden>
+    <button type="button" data-move="-1" aria-label="Previous dashboard">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+    </button>
+    <span role="status"><span data-now>1</span> of 3</span>
+    <button type="button" data-move="1" aria-label="Next dashboard">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+    </button>
+  </div>
+</div>
+
+  <script src="/js/slides.js?v=1798588839" defer></script>
     <a class="button button-line"
   href="https://wa.me/2340000000000?text=Hello%20Scalar%2C%20I%20want%20a%20website%20with%20my%20own%20dashboard."
   target="_blank" rel="noopener noreferrer">

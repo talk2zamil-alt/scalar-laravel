@@ -234,8 +234,20 @@ details[open] summary::after { content: "\2212"; }
 .demo p { margin: 0; }
 
 /* The dashboard picture on the home page */
-.dashboard-picture { margin: clamp(28px, 4vw, 60px) 0 36px; }
-.dashboard-picture .browser { border: 1px solid var(--line); }
+
+/* The dashboards, one slide at a time. Swipe, or use the buttons. */
+.slides { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 24px; margin: clamp(28px, 4vw, 52px) 0 36px; }
+.slides .chips { margin: 0; }
+.slides [hidden] { display: none; }
+.slides-row { display: flex; grid-column: 1 / -1; gap: 24px; margin: 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.slides-row::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; min-width: 0; margin: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.slide .browser { border: 1px solid var(--line); }
+.slide img { display: block; width: 100%; height: auto; }
+.slide figcaption { max-width: 760px; margin-top: 20px; }
+.slides-move { display: flex; grid-area: 1 / 2; align-items: center; gap: 14px; }
+.slides-move button { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid currentColor; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.slides-move svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 
 /* About page */
 .about, .agency { display: grid; grid-template-columns: 1.5fr 1fr; gap: 40px clamp(32px, 6vw, 110px); }
@@ -381,8 +393,9 @@ details[open] summary::after { content: "\2212"; }
   .about-top h1 { font-size: min(9.3vw, 3rem); }
   .about-top .about, .agency { gap: 18px; }
   .agency p { color: var(--quiet); }
-  .agency .button, .demo + .button, .dashboard-picture + .button { width: 100%; }
-  .dashboard-picture { margin: 24px 0; }
+  .agency .button, .demo + .button, .slides + .button { width: 100%; }
+  .slides { gap: 20px; margin: 24px 0; }
+  .slides-move { grid-area: 3 / 1; }
   .dark .ruled p { color: inherit; }
   .demo { gap: 0; margin: 28px 0 24px; }
   .demo li { padding: 16px 0; border-top: 1px solid var(--line); }

@@ -18,9 +18,9 @@ class PostSeeder extends Seeder
             'title' => 'Spice Route Kitchen',
             'label' => 'Demo website',
             'date' => '2026-12-28',
-            'summary' => 'A booking website with an AI assistant. The restaurant is not real, so you can test everything yourself.',
+            'summary' => 'A booking website with an AI assistant and a dashboard for the owner. The restaurant is not real, so you can send a test booking.',
             'picture' => '/images/spice-route-home.jpg',
-            'picture_text' => 'The Spice Route Kitchen home page with its menu and prices',
+            'picture_text' => 'The Spice Route Kitchen home page with a bowl of jollof rice and suya',
             'link' => 'https://spice-route-next.vercel.app',
             'link_text' => 'Try the demo',
             'published' => true,
@@ -32,7 +32,7 @@ class PostSeeder extends Seeder
 
                 ## What a guest can do
 
-                - See the menu and prices, and filter by dinner, brunch or drinks
+                - See each dish with its photo and price, and filter by dinner, brunch or drinks
                 - Ask the AI assistant about dishes, prices and opening hours
                 - Book a table from a phone
 
@@ -44,12 +44,27 @@ class PostSeeder extends Seeder
                 - Every booking saved, emailed and added to a Google Sheet
                 - A list of tomorrow's guests every evening
                 - No bookings for times when the restaurant is closed
+                - A private dashboard to manage the website
+
+                ## The owner's dashboard
+
+                The owner logs in on a phone or a computer. When the owner saves a change, the website, the booking form and the assistant all follow it.
+
+                - Confirm or cancel bookings, and add the ones that come by phone
+                - Change dishes, prices and photos, or mark a dish as sold out today
+                - Set opening hours and closed days, or pause online booking
+                - Change the words on the page
+
+                ![The owner's first page: guests expected today, requests waiting for an answer and today's tables](/images/spice-route-owner.jpg)
+
+                The bookings in this picture are samples. The dashboard stays private, so visitors can't change the demo.
 
                 ## How we checked it
 
-                - Google's Lighthouse test for phones gave it 95 out of 100 for speed, and 100 for both accessibility and best practices, on 28 December 2026
                 - The booking form and the assistant follow the same opening hours, so a guest gets the same answer from both
-                - Automatic tests check the booking rules every time the code changes
+                - Automatic tests check the booking rules and the owner's login every time the code changes
+
+                The food photos are samples too. [See who took them](https://spice-route-next.vercel.app/photo-credits).
                 TEXT,
         ]);
     }

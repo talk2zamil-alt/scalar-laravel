@@ -53,4 +53,20 @@ class WebsiteTest extends TestCase
             ->assertDontSee('<script>alert', false)
             ->assertDontSee('javascript:alert', false);
     }
+
+    public function test_the_new_spice_route_words_keep_your_own_changes(): void
+    {
+        $post = Post::firstWhere('slug', 'spice-route-kitchen');
+        $post->update([
+            'summary' => 'My own summary.',
+            'body' => "My own first line.\r\n\r\n- No bookings for times when the restaurant is closed\r\n",
+        ]);
+
+        (require database_path('migrations/2026_12_30_010000_renew_spice_route_post.php'))->up();
+
+        $post->refresh();
+        $this->assertSame('My own summary.', $post->summary);
+        $this->assertStringStartsWith('My own first line.', $post->body);
+        $this->assertStringContainsString("## The owner's dashboard", $post->body);
+    }
 }
