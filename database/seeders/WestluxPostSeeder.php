@@ -16,9 +16,9 @@ class WestluxPostSeeder extends Seeder
 
         Post::create([
             'title' => 'Westlux Originals',
-            'label' => 'Online store, opening soon',
+            'label' => 'Opening soon, prices are samples',
             'date' => '2026-12-29',
-            'summary' => 'An online store we built for a real clothing brand. This preview has sample prices, and you can\'t place a real order in it.',
+            'summary' => 'A clothing brand with its own online store.',
             'picture' => '/images/westlux-home.jpg',
             'picture_text' => 'The first screen of the Westlux store: a steel and red W on black satin',
             'link' => '/westlux/',

@@ -142,14 +142,15 @@ class DashboardTest extends TestCase
         // Without the two long pictures, it is only on the Work page.
         $this->actingAs($this->owner())->post('/admin/posts', $post);
         $new = Post::firstWhere('slug', 'new-shop');
-        $this->get('/')->assertDontSee('Fashion');
+        $this->get('/')->assertDontSee('New shop');
 
         $this->put("/admin/posts/$new->id", $post + [
             'computer_picture' => UploadedFile::fake()->image('computer.png', 1280, 4000),
             'phone_picture' => UploadedFile::fake()->image('phone.png', 390, 4000),
         ])->assertRedirect('/admin/posts');
 
-        $this->get('/')->assertSee('Fashion')->assertSee('Restaurant')->assertSee($new->refresh()->phone_picture);
+        $this->get('/work/new-shop')->assertSee('Fashion. Website');
+        $this->get('/')->assertSee('New shop')->assertSee('Tea and Flames')->assertSee($new->refresh()->phone_picture);
 
         // A page on our own website can be the link, but not just any text.
         $this->put("/admin/posts/$new->id", ['link' => '/westlux/'] + $post)->assertSessionHasNoErrors();

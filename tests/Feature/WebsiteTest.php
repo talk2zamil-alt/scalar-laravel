@@ -15,7 +15,7 @@ class WebsiteTest extends TestCase
 
     public function test_every_page_opens(): void
     {
-        foreach (['/', '/services', '/about', '/work', '/work/spice-route-kitchen', '/sitemap.xml'] as $page) {
+        foreach (['/', '/services', '/about', '/work', '/work/spice-route-kitchen', '/work/tea-and-flames', '/work/ozovehe-fittings', '/sitemap.xml'] as $page) {
             $this->get($page)->assertOk();
         }
     }
@@ -28,19 +28,21 @@ class WebsiteTest extends TestCase
 
     public function test_prices_on_the_website_come_from_the_database(): void
     {
-        $this->get('/')->assertSee('Websites cost from ₦100,000');
+        $this->get('/')->assertSee('From ₦100,000')->assertSee('"@context":"https://schema.org"', false);
+        $this->get('/services')->assertSee('Websites cost from ₦100,000');
 
         Service::firstWhere('slug', 'websites')->prices()->first()->update(['amount' => 90000]);
 
-        $this->get('/')->assertSee('Websites cost from ₦90,000');
-        $this->get('/services')->assertSee('From ₦90,000');
+        $this->get('/')->assertSee('From ₦90,000')->assertDontSee('From ₦100,000');
+        $this->get('/services')->assertSee('Websites cost from ₦90,000');
     }
 
     public function test_visitors_cannot_see_drafts(): void
     {
-        Post::first()->update(['published' => false]);
+        Post::firstWhere('slug', 'spice-route-kitchen')->update(['published' => false]);
 
-        $this->get('/work')->assertDontSee('Spice Route Kitchen</a>', false);
+        $this->get('/')->assertDontSee('Spice Route Kitchen');
+        $this->get('/work')->assertDontSee('/work/spice-route-kitchen');
         $this->get('/work/spice-route-kitchen')->assertNotFound();
         $this->get('/sitemap.xml')->assertDontSee('spice-route-kitchen');
     }
@@ -68,5 +70,24 @@ class WebsiteTest extends TestCase
         $this->assertSame('My own summary.', $post->summary);
         $this->assertStringStartsWith('My own first line.', $post->body);
         $this->assertStringContainsString("## The owner's dashboard", $post->body);
+    }
+
+    public function test_the_simple_words_keep_your_own_changes_and_prices(): void
+    {
+        Post::whereIn('slug', ['tea-and-flames', 'ozovehe-fittings'])->delete();
+        $automation = Service::firstWhere('slug', 'automation');
+        $automation->update(['title' => 'AI and automation', 'text' => 'My own words.']);
+        Service::firstWhere('slug', 'websites')->update(['points' => ['Landing pages', 'Business websites', 'Booking websites', 'Online stores']]);
+
+        $change = require database_path('migrations/2026_12_31_170000_simple_words_and_new_work.php');
+        $change->up();
+        $change->up(); // a second time changes nothing more
+
+        $automation->refresh();
+        $this->assertSame('Automatic replies', $automation->title);
+        $this->assertSame('My own words.', $automation->text);
+        $this->assertSame('Easy to use on any phone', Service::firstWhere('slug', 'websites')->points[0]);
+        $this->assertSame(4, Post::count());
+        $this->get('/')->assertSeeInOrder(['Tea and Flames', 'Ozovehe Fittings', 'Westlux Originals', 'Spice Route Kitchen']);
     }
 }

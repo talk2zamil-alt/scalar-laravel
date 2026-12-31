@@ -16,9 +16,9 @@ class PostSeeder extends Seeder
 
         Post::create([
             'title' => 'Spice Route Kitchen',
-            'label' => 'Demo website',
+            'label' => 'A demo, not a real restaurant',
             'date' => '2026-12-28',
-            'summary' => 'A booking website with an AI assistant and a dashboard for the owner. The restaurant is not real, so you can send a test booking.',
+            'summary' => 'Our demo restaurant. Ask its assistant a question or send a test booking.',
             'picture' => '/images/spice-route-home.jpg',
             'picture_text' => 'The Spice Route Kitchen home page with a bowl of jollof rice and suya',
             'link' => 'https://spice-route-next.vercel.app',

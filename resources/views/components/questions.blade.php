@@ -7,7 +7,7 @@
 @endphp
 
 <section class="wide section questions" id="questions">
-  <h2>Good to know before you start</h2>
+  <h2>Questions people ask</h2>
   <div>
     @foreach (config('scalar.questions') as $item)
       <details>

@@ -12,6 +12,7 @@ class DatabaseSeeder extends Seeder
             ServiceSeeder::class,
             PostSeeder::class,
             WestluxPostSeeder::class,
+            NewestWorkSeeder::class,
         ]);
     }
 }

@@ -36,6 +36,16 @@ class Post extends Model
         return $this->link && $this->computer_picture && $this->phone_picture;
     }
 
+    // The first screen of the website. "shop-computer.webp" has a small, fast
+    // version called "shop-pc.webp"; without one, the long picture is used.
+    public function firstScreen(string $device): string
+    {
+        $long = $this->{"{$device}_picture"};
+        $small = str_replace("-$device.webp", $device === 'phone' ? '-ph.webp' : '-pc.webp', $long);
+
+        return file_exists(public_path($small)) ? $small : $long;
+    }
+
     // Turns the Markdown you write into HTML. Any HTML typed in the text is removed.
     public function html(): HtmlString
     {

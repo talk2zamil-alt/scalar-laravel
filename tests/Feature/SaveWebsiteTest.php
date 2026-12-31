@@ -115,7 +115,7 @@ class SaveWebsiteTest extends TestCase
 
         $this->assertStringContainsString('noindex', File::get("$this->folder/westlux/index.html"));
         $this->assertStringNotContainsString('scalar.ng/westlux/', File::get("$this->folder/sitemap.xml"));
-        $this->assertStringContainsString('data-link="/westlux/"', File::get("$this->folder/index.html"));
+        $this->assertStringContainsString('href="/westlux/"', File::get("$this->folder/index.html"));
 
         // Nobody can send an order or a message from the preview.
         $this->assertDoesNotMatchRegularExpression('/<form|fetch\(|wa\.me|\d{10}/', File::get("$this->folder/westlux/store.js").File::get("$this->folder/westlux/index.html"));

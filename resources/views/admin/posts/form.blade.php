@@ -20,9 +20,9 @@
     <x-admin.field name="link" label="Address of the finished website" help="You can leave this empty. Start it with https://, or with / for a page on this website." :value="$post->link" />
     <x-admin.field name="link_text" label="Words on the button" help="For example Visit the website" :value="$post->link_text" />
     <fieldset>
-      <legend>Moving preview on the Home page</legend>
-      <p class="help">Leave this empty if the work is not a website. It needs all three lines below and the address of the finished website.</p>
-      <x-admin.field name="business" label="Kind of business" help="One or two words for the button, for example Restaurant" :value="$post->business" />
+      <legend>Pictures of the website</legend>
+      <p class="help">Leave this empty if the work is not a website. With both long pictures and the address of the finished website, this work is also on the Home page.</p>
+      <x-admin.field name="business" label="Kind of business" help="One or two words, for example Restaurant" :value="$post->business" />
       <x-admin.field name="computer_picture" label="Long picture of the website on a computer" type="file" accept="image/jpeg,image/png,image/webp" help="{{ $post->computer_picture ? 'There is one already. Choose a file only to change it.' : 'The whole page from top to bottom, 1280 wide. JPG, PNG or WebP, up to 2 MB.' }}" />
       <x-admin.field name="phone_picture" label="Long picture of the website on a phone" type="file" accept="image/jpeg,image/png,image/webp" help="{{ $post->phone_picture ? 'There is one already. Choose a file only to change it.' : 'The whole page from top to bottom, on a phone size. JPG, PNG or WebP, up to 2 MB.' }}" />
     </fieldset>

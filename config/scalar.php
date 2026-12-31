@@ -17,14 +17,10 @@ return [
 
     // The menu.
     'nav' => [
-        ['href' => '/services', 'label' => 'Services'],
-        ['href' => '/work', 'label' => 'Work'],
-        ['href' => '/services#prices', 'label' => 'Prices'],
+        ['href' => '/work', 'label' => 'Our work'],
+        ['href' => '/services', 'label' => 'Prices'],
         ['href' => '/about', 'label' => 'About'],
     ],
-
-    // Shown under the first screen.
-    'platforms' => ['WordPress', 'Laravel', 'Next.js', 'WhatsApp', 'Google Sheets', 'Google Gemini', 'Make', 'Supabase'],
 
     // What Scalar stands for. Shown on the About page.
     'promises' => [
@@ -45,28 +41,18 @@ return [
             'text' => 'Once it is live, we tell you plainly what is working and what is not.',
         ],
     ],
-    'tools' => [
-        ['job' => 'Websites', 'names' => 'WordPress, Laravel and Next.js'],
-        ['job' => 'Automation', 'names' => 'Google Gemini, Make, Supabase and Google Sheets'],
-        ['job' => 'Video', 'names' => 'AI animation'],
-        ['job' => 'Ads', 'names' => 'Meta (Facebook and Instagram) and Google'],
-    ],
     'steps' => [
         [
-            'title' => 'You send a message',
-            'text' => 'Tell us what you do, where you are and what takes too much of your time.',
+            'title' => 'Send us a message',
+            'text' => 'Tell us what you sell.',
         ],
         [
-            'title' => 'We send a plan and a price',
-            'text' => 'You see what we will do and what it costs before you pay anything.',
+            'title' => 'See your price',
+            'text' => 'You get it in writing before you pay anything.',
         ],
         [
-            'title' => 'We build and test',
-            'text' => 'You try it on your own phone and ask for changes before it goes live.',
-        ],
-        [
-            'title' => 'You go live',
-            'text' => 'We launch, watch how it does and tell you plainly what is working.',
+            'title' => 'Try it, then open',
+            'text' => 'You test it on your own phone before customers see it.',
         ],
     ],
 
@@ -74,7 +60,7 @@ return [
     'questions' => [
         [
             'question' => 'How much does it cost?',
-            'answer' => 'Websites cost :websites and AI animations :video. The price list on the Services page shows each one. Automation and ads depend on the job. You get the exact price in writing before any work starts.',
+            'answer' => 'Websites cost :websites and short videos :video. You get your exact price in writing before any work starts.',
         ],
         [
             'question' => 'How long does a website take?',
@@ -82,31 +68,27 @@ return [
         ],
         [
             'question' => 'Can I change the website myself?',
-            'answer' => 'Yes, if you want to. WordPress comes with its own dashboard. We can also build a private one with Laravel for your website, where you log in to change things like prices, services and posts. Tell us what you want to change, and your written plan will show what it costs.',
+            'answer' => 'Yes, if you want to. We can give you a private page where you log in to change things like your prices and photos. Your written plan shows what it costs.',
+        ],
+        [
+            'question' => 'I don\'t know much about computers. Is that a problem?',
+            'answer' => 'No. You talk to us on WhatsApp in plain words, and we do the technical part.',
         ],
         [
             'question' => 'What kinds of business do you work with?',
-            'answer' => 'Any Nigerian business that wants a better website or less admin: shops, salons, schools, clinics, food businesses, events, property and more. If we are not right for the job, we will say so.',
+            'answer' => 'Any Nigerian business: shops, salons, schools, clinics, food businesses, events, property and more. If we are not right for the job, we will say so.',
         ],
         [
-            'question' => 'What can you automate?',
-            'answer' => 'Work that follows the same steps every time: answering common questions, taking bookings, checking opening hours, emailing you, filling a Google Sheet and sending a daily list. Tell us what you do by hand today and we will say if it can be automated.',
-        ],
-        [
-            'question' => 'Can the AI assistant get something wrong?',
-            'answer' => 'Yes, any AI can make mistakes. We give it your own details to answer from, such as prices and opening hours, and customers check and send the booking form themselves.',
-        ],
-        [
-            'question' => 'Do you also run ads?',
-            'answer' => 'Yes, on Facebook, Instagram and Google, if you want more people to see your website. You pay the ad budget directly to Meta or Google, and our fee is separate.',
+            'question' => 'Can the automatic replies get something wrong?',
+            'answer' => 'Yes. An AI assistant writes them, and any AI can make mistakes. We give it your own details to answer from, such as prices and opening hours, and customers check and send the booking form themselves.',
         ],
         [
             'question' => 'Can you promise me a number of sales?',
             'answer' => 'No. Results depend on your offer, your price and how fast you reply to people. We promise the work we agreed, and a clear report on how it did.',
         ],
         [
-            'question' => 'Who owns the website and the ad account?',
-            'answer' => 'You do. Your web address and your ad account are set up in your name, so they stay with you if we stop working together.',
+            'question' => 'Who owns the website?',
+            'answer' => 'You do. Your web address is in your name, so it stays with you if we stop working together. If we run ads for you, the ad account is yours too.',
         ],
     ],
 

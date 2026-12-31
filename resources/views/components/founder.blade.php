@@ -3,7 +3,7 @@
   <div class="founder">
     <img src="/images/zamil.jpg" width="960" height="958" loading="lazy" alt="Muhammed-Muzamil Abdulrahman, founder of Scalar">
     <div>
-      <h2>Who started Scalar</h2>
+      <h2>Who you will talk to</h2>
       <p class="founder-name">
         Muhammed-Muzamil Abdulrahman
         <span>Founder, known as Zamil</span>
