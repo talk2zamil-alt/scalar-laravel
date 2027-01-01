@@ -30,7 +30,7 @@ class LoginController extends Controller
         // A new session id after login, so nobody can reuse the old one.
         $request->session()->regenerate();
 
-        return redirect()->intended('/admin/services');
+        return redirect()->intended('/admin');
     }
 
     public function logout(Request $request)

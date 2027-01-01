@@ -5,7 +5,7 @@
     [
       'name' => 'Scalar',
       'picture' => 'scalar-dashboard',
-      'alt' => "Scalar's dashboard, with a list of services, their prices and links to change them",
+      'alt' => "Scalar's dashboard, with the starting price, the services, the website prices side by side and the latest work",
       'title' => 'Our own website.',
       'text' => 'Change services and prices, and write work posts.',
     ],

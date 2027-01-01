@@ -1,4 +1,12 @@
 @props(['title'])
+
+@php
+  $links = [
+    ['/admin', 'Overview', 'overview', request()->is('admin')],
+    ['/admin/services', 'Services', 'services', request()->is('admin/services*', 'admin/prices*')],
+    ['/admin/posts', 'Work posts', 'work', request()->is('admin/posts*')],
+  ];
+@endphp
 {{-- The frame around every dashboard page. --}}
 <!DOCTYPE html>
 <html lang="en-NG">
@@ -11,35 +19,31 @@
   <link rel="stylesheet" href="/css/admin.css?v={{ filemtime(public_path('css/admin.css')) }}">
 </head>
 <body>
-  <header class="bar">
-    <a class="brand" href="/admin/services"><x-logo /></a>
-    @auth
+  @auth
+    <header class="side">
+      <a class="home" href="/admin"><x-brand /></a>
       <nav aria-label="Dashboard">
-        <a href="/admin/services" @if (request()->is('admin/services*', 'admin/prices*')) aria-current="page" @endif>Services and prices</a>
-        <a href="/admin/posts" @if (request()->is('admin/posts*')) aria-current="page" @endif>Work posts</a>
-        <a href="/" target="_blank">See the website</a>
+        @foreach ($links as [$address, $name, $icon, $here])
+          <a href="{{ $address }}" @if ($here) aria-current="page" @endif><x-admin.icon :name="$icon" />{{ $name }}</a>
+        @endforeach
+        <a href="/" target="_blank"><x-admin.icon name="website" />See website</a>
       </nav>
       <form method="post" action="/logout">
         @csrf
-        <button class="text">Log out</button>
+        <button><x-admin.icon name="logout" />Log out</button>
       </form>
-    @endauth
-  </header>
-  <main>
-    @if (session('saved'))
-      <p class="saved" role="status">{{ session('saved') }}</p>
-    @endif
-    @if ($errors->any() && auth()->check())
-      <p class="error" role="alert">Not saved yet. Please check the lines in red.</p>
-    @endif
-    @if (auth()->check() && app()->isLocal())
-      <p class="help local">
-        This dashboard is on your computer. To put your changes on
-        {{ config('scalar.site') }}, run <code>php artisan site:save</code>, then commit
-        and sync.
-      </p>
-    @endif
+    </header>
+    <main>
+      @if (session('saved'))
+        <p class="saved" role="status">{{ session('saved') }}</p>
+      @endif
+      @if ($errors->any())
+        <p class="wrong" role="alert">Not saved yet. Please check the lines in red.</p>
+      @endif
+      {{ $slot }}
+    </main>
+  @else
     {{ $slot }}
-  </main>
+  @endauth
 </body>
 </html>

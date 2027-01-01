@@ -6,6 +6,7 @@ use App\Models\Post;
 use Illuminate\Console\Command;
 use Illuminate\Contracts\Http\Kernel;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -43,6 +44,9 @@ class SaveWebsite extends Command
         }
 
         $changed = $this->write($files);
+
+        // The dashboard stops saying that changes are waiting.
+        Cache::forget('website-changed');
 
         if ($changed === 0) {
             $this->info('Everything was already up to date. There is nothing to commit.');

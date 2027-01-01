@@ -1,4 +1,4 @@
-@props(['name', 'label', 'value' => '', 'type' => 'text', 'help' => null, 'rows' => null])
+@props(['name', 'label', 'value' => '', 'type' => 'text', 'help' => null, 'rows' => null, 'before' => null])
 
 {{-- One line of a form: the label, the box and the mistake, if there is one. --}}
 <div class="field">
@@ -18,6 +18,8 @@
     <textarea rows="{{ $rows }}" {{ $extra }}>{{ old($name, $value) }}</textarea>
   @elseif (in_array($type, ['password', 'file']))
     <input type="{{ $type }}" {{ $extra }}>
+  @elseif ($before)
+    <div class="before"><span>{{ $before }}</span><input type="{{ $type }}" value="{{ old($name, $value) }}" {{ $extra }}></div>
   @else
     <input type="{{ $type }}" value="{{ old($name, $value) }}" {{ $extra }}>
   @endif

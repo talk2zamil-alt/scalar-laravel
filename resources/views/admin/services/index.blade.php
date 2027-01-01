@@ -1,26 +1,30 @@
 <x-admin.layout title="Services and prices">
-  <div class="head">
-    <h1>Services and prices</h1>
-    <a class="button" href="/admin/services/create">Add a service</a>
-  </div>
+  <x-admin.head title="Services and prices">
+    <a class="button" href="/admin/services/create"><x-admin.icon name="plus" />Add a service</a>
+  </x-admin.head>
+
   @foreach ($services as $service)
-    <section class="item">
-      <div class="head">
-        <h2>{{ $service->title }}</h2>
-        <a href="/admin/services/{{ $service->id }}/edit">Change service<span class="hidden"> {{ $service->title }}</span></a>
+    <section class="service">
+      <div class="service-head">
+        <x-service-icon :service="$service" />
+        <div>
+          <h2>{{ $service->title }}</h2>
+          <p class="help">{{ $service->text }}</p>
+        </div>
+        <a class="button button-plain" href="/admin/services/{{ $service->id }}/edit">Edit<span class="hidden"> {{ $service->title }}</span></a>
       </div>
-      <ul class="rows">
-        @foreach ($service->prices as $price)
+      <ul class="prices">
+        @forelse ($service->prices as $price)
           <li>
             <a href="/admin/prices/{{ $price->id }}/edit">{{ $price->name }}</a>
             <strong>{{ $price->label() }}</strong>
+            <x-admin.icon name="next" />
           </li>
-        @endforeach
+        @empty
+          <li class="none">No fixed price. The website says “Priced for your business”.</li>
+        @endforelse
       </ul>
-      @if ($service->prices->isEmpty())
-        <p class="help">The website says "Priced for your business".</p>
-      @endif
-      <a href="/admin/services/{{ $service->id }}/prices/create">Add a price<span class="hidden"> to {{ $service->title }}</span></a>
+      <a class="add" href="/admin/services/{{ $service->id }}/prices/create"><x-admin.icon name="plus" />Add a price<span class="hidden"> to {{ $service->title }}</span></a>
     </section>
   @endforeach
 </x-admin.layout>

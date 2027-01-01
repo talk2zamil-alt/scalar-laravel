@@ -8,6 +8,7 @@ use App\Models\Service;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
@@ -40,7 +41,7 @@ class DashboardTest extends TestCase
         $this->post('/login', ['email' => 'owner@example.com', 'password' => 'wrong'])->assertSessionHasErrors('email');
         $this->assertGuest();
 
-        $this->post('/login', ['email' => 'owner@example.com', 'password' => 'a-long-password'])->assertRedirect('/admin/services');
+        $this->post('/login', ['email' => 'owner@example.com', 'password' => 'a-long-password'])->assertRedirect('/admin');
         $this->assertAuthenticated();
 
         $this->post('/logout')->assertRedirect('/login');
@@ -54,6 +55,35 @@ class DashboardTest extends TestCase
         }
 
         $this->post('/login', ['email' => 'owner@example.com', 'password' => 'guess'])->assertTooManyRequests();
+    }
+
+    public function test_the_first_page_shows_what_is_in_the_database(): void
+    {
+        $this->app['env'] = 'local';
+        config(['scalar.save_to' => storage_path('framework/testing/dashboard')]);
+        $this->artisan('site:save'); // everything is saved for the website now
+        $this->actingAs($this->owner())->get('/admin')->assertOk()
+            ->assertSee('₦100,000')->assertSee('Spice Route Kitchen')->assertSee('No new changes');
+
+        Price::find(1)->update(['amount' => 90000]);
+        $this->get('/admin')->assertSee('₦90,000')->assertSee('You have changes to put online.');
+
+        File::deleteDirectory(storage_path('framework/testing/dashboard'));
+
+        // It also works with nothing in it.
+        Service::query()->delete();
+        Price::query()->delete();
+        Post::query()->delete();
+        $this->get('/admin')->assertOk()->assertSee('No price yet')->assertSee('No posts yet.');
+    }
+
+    public function test_every_form_opens(): void
+    {
+        $this->actingAs($this->owner());
+
+        foreach (['services/create', 'services/1/edit', 'services/1/prices/create', 'prices/1/edit', 'posts/create', 'posts/1/edit'] as $page) {
+            $this->get("/admin/$page")->assertOk()->assertSee('Save');
+        }
     }
 
     public function test_the_owner_can_change_a_price(): void

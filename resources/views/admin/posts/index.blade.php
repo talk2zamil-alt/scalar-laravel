@@ -1,13 +1,18 @@
 <x-admin.layout title="Work posts">
-  <div class="head">
-    <h1>Work posts</h1>
-    <a class="button" href="/admin/posts/create">Write a post</a>
-  </div>
-  <ul class="rows">
+  <x-admin.head title="Work posts">
+    <a class="button" href="/admin/posts/create"><x-admin.icon name="plus" />Write a post</a>
+  </x-admin.head>
+  <ul class="posts">
     @forelse ($posts as $post)
       <li>
-        <a href="/admin/posts/{{ $post->id }}/edit">{{ $post->title }}</a>
-        <strong>{{ $post->published ? 'Published' : 'Draft' }}</strong>
+        <x-admin.thumb :post="$post" />
+        <div>
+          <h2><a href="/admin/posts/{{ $post->id }}/edit">{{ $post->title }}</a></h2>
+          <p class="help">{{ $post->summary }}</p>
+        </div>
+        <time datetime="{{ $post->date->toDateString() }}">{{ $post->date->format('j M Y') }}</time>
+        <x-admin.state :post="$post" />
+        <x-admin.icon name="next" />
       </li>
     @empty
       <li>No posts yet.</li>
