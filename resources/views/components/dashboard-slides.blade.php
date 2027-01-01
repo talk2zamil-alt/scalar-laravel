@@ -37,12 +37,12 @@
   <div class="slides-row" tabindex="0" role="region" aria-label="Dashboards we built">
     @foreach ($slides as $slide)
       <figure class="slide">
-        <x-browser>
+        
           <picture>
             <source media="(max-width: 640px)" srcset="/images/{{ $slide['picture'] }}-phone.jpg" width="780" height="980">
             <img src="/images/{{ $slide['picture'] }}.jpg" width="1600" height="1000" loading="lazy" alt="{{ $slide['alt'] }}">
           </picture>
-        </x-browser>
+        
         <figcaption><strong>{{ $slide['title'] }}</strong> {{ $slide['text'] }}</figcaption>
       </figure>
     @endforeach

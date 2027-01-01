@@ -1,7 +1,6 @@
 <x-layout title="Page not found" :google="false">
-  <section class="wide section page-top missing">
-    <h1>This page is not here</h1>
+  <x-page-head label="Page not found" title="This page is not here." accent="The shop still is.">
     <p class="lead">The link may be old or have a typing mistake in it.</p>
-    <a class="button" href="/">Go to the home page</a>
-  </section>
+    <a class="button" href="/">Go to the home page <x-arrow /></a>
+  </x-page-head>
 </x-layout>

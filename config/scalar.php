@@ -18,8 +18,30 @@ return [
     // The menu.
     'nav' => [
         ['href' => '/work', 'label' => 'Our work'],
-        ['href' => '/services', 'label' => 'Prices'],
+        ['href' => '/services', 'label' => 'Services and prices'],
+        ['href' => '/#how', 'label' => 'How it works'],
         ['href' => '/about', 'label' => 'About'],
+    ],
+
+    // The small words under each service on Home, by the end of its address
+    // (/services#websites). A new service works without them.
+    'service_tags' => [
+        'websites' => ['Business website', 'Booking website', 'Online store', 'Your own dashboard'],
+        'automation' => ['Answers from your prices', 'Bookings saved', 'Evening list'],
+        'google-profile' => ['Opening hours', 'Photos', 'Help with verification'],
+        'video' => ['Script and captions', 'Voice-over or music', 'Sizes for Reels'],
+        'meta-ads' => ['Ad words and pictures', 'Weekly checks', 'Your own ad account'],
+        'google-ads' => ['Search words', 'Ads for each service', 'Weekly checks'],
+    ],
+
+    // The colour and small words of each website's card, by the end of its
+    // address (/work/tea-and-flames). A new post works without them.
+    // Colours: ink, blue, stone, clay.
+    'work_cards' => [
+        'tea-and-flames' => ['colour' => 'ink', 'tag' => 'Food ordering', 'foot' => 'Wuse Zone 5, Abuja'],
+        'ozovehe-fittings' => ['colour' => 'blue', 'tag' => 'Online store', 'foot' => 'Kaftan, agbada, aso oke'],
+        'westlux-originals' => ['colour' => 'stone', 'tag' => 'Online store', 'foot' => 'Graphic tees'],
+        'spice-route-kitchen' => ['colour' => 'clay', 'tag' => 'Table booking', 'foot' => 'Scalar’s demo'],
     ],
 
     // What Scalar stands for. Shown on the About page.
@@ -44,18 +66,23 @@ return [
     'steps' => [
         [
             'title' => 'Send us a message',
-            'text' => 'Tell us what you sell.',
+            'text' => 'Tell us what you sell and what you want customers to do. WhatsApp is enough.',
         ],
         [
             'title' => 'See your price',
-            'text' => 'You get it in writing before you pay anything.',
+            'text' => 'You get the plan and the exact price in writing before you pay anything.',
+        ],
+        [
+            'title' => 'We build it',
+            'text' => 'You pay half to start and half when it is ready. We do the technical part.',
         ],
         [
             'title' => 'Try it, then open',
-            'text' => 'You test it on your own phone before customers see it.',
+            'text' => 'You test it on your own phone first. When you are happy, we put it online.',
         ],
     ],
 
+    // Home shows the first six. The prices page shows them all.
     // :websites and :video turn into the lowest price of that service.
     'questions' => [
         [
@@ -67,12 +94,20 @@ return [
             'answer' => 'A booking website is ready 2 weeks after you send your words and photos. For anything bigger, the date is in your written plan.',
         ],
         [
+            'question' => 'I don\'t know much about computers. Is that a problem?',
+            'answer' => 'No. You talk to us on WhatsApp in plain words, and we do the technical part.',
+        ],
+        [
             'question' => 'Can I change the website myself?',
             'answer' => 'Yes, if you want to. We can give you a private page where you log in to change things like your prices and photos. Your written plan shows what it costs.',
         ],
         [
-            'question' => 'I don\'t know much about computers. Is that a problem?',
-            'answer' => 'No. You talk to us on WhatsApp in plain words, and we do the technical part.',
+            'question' => 'Who owns the website?',
+            'answer' => 'You do. Your web address is in your name, so it stays with you if we stop working together. If we run ads for you, the ad account is yours too.',
+        ],
+        [
+            'question' => 'Can you promise me a number of sales?',
+            'answer' => 'No. Results depend on your offer, your price and how fast you reply to people. We promise the work we agreed, and a clear report on how it did.',
         ],
         [
             'question' => 'What kinds of business do you work with?',
@@ -82,14 +117,6 @@ return [
             'question' => 'Can the automatic replies get something wrong?',
             'answer' => 'Yes. An AI assistant writes them, and any AI can make mistakes. We give it your own details to answer from, such as prices and opening hours, and customers check and send the booking form themselves.',
         ],
-        [
-            'question' => 'Can you promise me a number of sales?',
-            'answer' => 'No. Results depend on your offer, your price and how fast you reply to people. We promise the work we agreed, and a clear report on how it did.',
-        ],
-        [
-            'question' => 'Who owns the website?',
-            'answer' => 'You do. Your web address is in your name, so it stays with you if we stop working together. If we run ads for you, the ad account is yours too.',
-        ],
     ],
 
     // The founder's story, newest first. Only write what you can prove.
@@ -98,6 +125,11 @@ return [
             'year' => '2026',
             'title' => 'Founded Scalar',
             'text' => 'One agency for the website and the automation behind it.',
+        ],
+        [
+            'year' => '2025',
+            'title' => 'Graduated from university',
+            'text' => 'Zamil graduated from the Geology department of the Federal University of Technology, Minna.',
         ],
         [
             'year' => '2024',

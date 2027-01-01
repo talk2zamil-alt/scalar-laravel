@@ -49,6 +49,7 @@ class SaveWebsiteTest extends TestCase
             $this->assertFileExists("$this->folder/$page.html");
         }
 
+        $this->assertFileExists("$this->folder/js/site.js");
         $this->assertStringContainsString('<link rel="canonical" href="https://scalar.ng/services/">', File::get("$this->folder/services/index.html"));
         $this->assertStringContainsString('<loc>https://scalar.ng/work/spice-route-kitchen/</loc>', File::get("$this->folder/sitemap.xml"));
         $this->assertStringNotContainsString('localhost', $this->everything());

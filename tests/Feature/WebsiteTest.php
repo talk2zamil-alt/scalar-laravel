@@ -37,6 +37,16 @@ class WebsiteTest extends TestCase
         $this->get('/services')->assertSee('Websites cost from ₦90,000');
     }
 
+    public function test_a_new_service_and_a_new_post_need_no_extra_words(): void
+    {
+        Service::create(['title' => 'Logo design', 'text' => 'A new logo.', 'points' => [], 'message' => 'Hello', 'position' => 9]);
+        Post::firstWhere('slug', 'tea-and-flames')->replicate()->forceFill(['slug' => null, 'title' => 'New shop', 'business' => null])->save();
+
+        $this->get('/')->assertSee('Logo design')->assertSee('New shop');
+        $this->get('/work')->assertSee('New shop');
+        $this->get('/work/new-shop')->assertOk();
+    }
+
     public function test_visitors_cannot_see_drafts(): void
     {
         Post::firstWhere('slug', 'spice-route-kitchen')->update(['published' => false]);
