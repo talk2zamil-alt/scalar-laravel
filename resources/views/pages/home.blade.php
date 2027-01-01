@@ -27,7 +27,7 @@
           <p class="lead">Websites we designed and built. Tap one to open it and look around.</p>
         </x-heading>
         <ul class="cards">
-          @foreach ($previews->take(4) as $post)
+          @foreach ($previews->take(5) as $post)
             <x-work-card :post="$post" :number="$loop->iteration" />
           @endforeach
         </ul>

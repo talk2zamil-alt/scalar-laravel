@@ -15,7 +15,7 @@ class WebsiteTest extends TestCase
 
     public function test_every_page_opens(): void
     {
-        foreach (['/', '/services', '/about', '/work', '/work/spice-route-kitchen', '/work/tea-and-flames', '/work/ozovehe-fittings', '/sitemap.xml'] as $page) {
+        foreach (['/', '/services', '/about', '/work', '/work/spice-route-kitchen', '/work/tea-and-flames', '/work/ozovehe-fittings', '/work/kogi-colour-culture-fest', '/sitemap.xml'] as $page) {
             $this->get($page)->assertOk();
         }
     }
@@ -97,7 +97,22 @@ class WebsiteTest extends TestCase
         $this->assertSame('Automatic replies', $automation->title);
         $this->assertSame('My own words.', $automation->text);
         $this->assertSame('Easy to use on any phone', Service::firstWhere('slug', 'websites')->points[0]);
-        $this->assertSame(4, Post::count());
-        $this->get('/')->assertSeeInOrder(['Tea and Flames', 'Ozovehe Fittings', 'Westlux Originals', 'Spice Route Kitchen']);
+        $this->assertSame(5, Post::count());
+        $this->get('/')->assertSeeInOrder(['Kogi Colour & Culture Fest', 'Tea and Flames', 'Ozovehe Fittings', 'Westlux Originals', 'Spice Route Kitchen']);
+    }
+
+    public function test_the_festival_is_added_once_to_a_website_that_is_in_use(): void
+    {
+        $this->seed();
+        Post::where('slug', 'kogi-colour-culture-fest')->delete();
+        Post::firstWhere('slug', 'spice-route-kitchen')->update(['summary' => 'My own words.']);
+
+        $change = require database_path('migrations/2027_01_01_210000_add_festival_post.php');
+        $change->up();
+        $change->up(); // a second time changes nothing more
+
+        $this->assertSame(1, Post::where('slug', 'kogi-colour-culture-fest')->count());
+        $this->get('/')->assertSeeInOrder(['Kogi Colour &amp; Culture Fest', 'My own words.'], false);
+        $this->get('/work/kogi-colour-culture-fest')->assertSee('No tickets are on sale yet.')->assertSee('https://kccf.ng/');
     }
 }

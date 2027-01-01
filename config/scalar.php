@@ -38,6 +38,7 @@ return [
     // address (/work/tea-and-flames). A new post works without them.
     // Colours: ink, blue, stone, clay.
     'work_cards' => [
+        'kogi-colour-culture-fest' => ['colour' => 'sun', 'tag' => 'Event website', 'foot' => 'Lokoja, Kogi State'],
         'tea-and-flames' => ['colour' => 'ink', 'tag' => 'Food ordering', 'foot' => 'Wuse Zone 5, Abuja'],
         'ozovehe-fittings' => ['colour' => 'blue', 'tag' => 'Online store', 'foot' => 'Kaftan, agbada, aso oke'],
         'westlux-originals' => ['colour' => 'stone', 'tag' => 'Online store', 'foot' => 'Graphic tees'],
@@ -135,8 +136,8 @@ return [
             'year' => '2024',
             'title' => 'Started an event brand',
             'text' => 'Zamil owns Kogi Colour and Culture Fest in Kogi State, which held its second edition in 2025, and ran its Facebook and Instagram ads.',
-            'href' => 'https://www.instagram.com/kogicolor_fest',
-            'link_text' => 'See the event on Instagram',
+            'href' => 'https://kccf.ng',
+            'link_text' => 'See the festival’s website',
         ],
         [
             'year' => '2023',

@@ -1,6 +1,6 @@
 <x-layout
   title="Our work"
-  description="Open and try websites by Scalar, a website and automation agency in Nigeria: a restaurant, two clothing stores and a booking website."
+  description="Open and try websites by Scalar, a website and automation agency in Nigeria: a festival, a restaurant, two clothing stores and a booking website."
 >
   <x-page-head label="Our work" title="Open them." accent="Look around.">
     <p class="lead">Tap a website to open it, and picture it with your own business in it.</p>

@@ -63,7 +63,7 @@ class DashboardTest extends TestCase
         config(['scalar.save_to' => storage_path('framework/testing/dashboard')]);
         $this->artisan('site:save'); // everything is saved for the website now
         $this->actingAs($this->owner())->get('/admin')->assertOk()
-            ->assertSee('₦100,000')->assertSee('Spice Route Kitchen')->assertSee('No new changes');
+            ->assertSee('₦100,000')->assertSee('Tea and Flames')->assertSee('No new changes');
 
         Price::find(1)->update(['amount' => 90000]);
         $this->get('/admin')->assertSee('₦90,000')->assertSee('You have changes to put online.');

@@ -787,6 +787,10 @@ a:hover .arrow {
     background: #f08a4b;
     color: #1d0f06;
 }
+.card-sun {
+    background: #ffb400;
+    color: #1f1023;
+}
 .card-top,
 .card-foot {
     position: relative;
@@ -1389,6 +1393,9 @@ details p {
 .stage-clay {
     background: #f08a4b;
 }
+.stage-sun {
+    background: #ffb400;
+}
 .post-picture {
     width: 100%;
 }
@@ -1725,6 +1732,29 @@ details p {
     .cards {
         grid-template-columns: 1fr 1fr;
         gap: 56px 24px;
+    }
+    /* With 3, 5 or 7 websites the newest one is wide, so no place stays empty. */
+    .cards > .work:first-child:nth-last-child(odd) {
+        grid-column: 1/-1;
+    }
+    .cards > .work:first-child:nth-last-child(odd) .card {
+        aspect-ratio: 2.1;
+    }
+    .cards > .work:first-child:nth-last-child(odd) .on-computer {
+        top: 15%;
+        right: auto;
+        left: 11%;
+        width: 52%;
+    }
+    .cards > .work:first-child:nth-last-child(odd) .on-phone {
+        display: block;
+        top: 15%;
+        right: 13%;
+        left: auto;
+        width: 15%;
+    }
+    .cards > .work:first-child:nth-last-child(odd) .work-text p {
+        max-width: 620px;
     }
     .with-picture {
         grid-template-columns: 1fr 1.3fr;

@@ -13,6 +13,7 @@ class DatabaseSeeder extends Seeder
             PostSeeder::class,
             WestluxPostSeeder::class,
             NewestWorkSeeder::class,
+            FestivalPostSeeder::class,
         ]);
     }
 }
