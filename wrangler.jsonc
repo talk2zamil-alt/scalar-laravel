@@ -1,0 +1,10 @@
+{
+	// Cloudflare shows only the folder live/website, which "php artisan site:save" fills.
+	// The dashboard, the drafts and the database stay on the computer.
+	"name": "scalar",
+	"compatibility_date": "2026-12-31",
+	"assets": {
+		"directory": "./live/website",
+		"not_found_handling": "404-page"
+	}
+}

@@ -9,19 +9,20 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Sleep;
 use Illuminate\Support\Str;
 use RuntimeException;
 
-// Saves every public page as a plain file, so Netlify can show the website for free.
+// Saves every public page as a plain file, so Cloudflare can show the website for free.
 // Drafts, the login page and the dashboard are never saved.
 class SaveWebsite extends Command
 {
-    // The fake number that goes in the public files. Netlify swaps it for the real one.
+    // The fake number that goes in the public files. Cloudflare swaps it for the real one.
     private const FAKE_NUMBER = '2340000000000';
 
     protected $signature = 'site:save';
 
-    protected $description = 'Save the website as files for Netlify';
+    protected $description = 'Save the website as files for the internet';
 
     public function handle(): int
     {
@@ -55,7 +56,7 @@ class SaveWebsite extends Command
         }
 
         $this->info("Saved. $changed ".Str::plural('file', $changed).' changed in live/website.');
-        $this->line('To update '.config('scalar.site').': commit and sync. Each time uses 15 Netlify credits.');
+        $this->line('To update '.config('scalar.site').': commit and sync. Cloudflare does the rest in a minute or two.');
 
         return self::SUCCESS;
     }
@@ -83,7 +84,17 @@ class SaveWebsite extends Command
     // Opens a page the way a visitor would, but without a browser.
     private function page(string $path, int $expected = 200): string
     {
-        $response = app(Kernel::class)->handle(Request::create(config('scalar.site').$path));
+        // Windows sometimes refuses a file for a moment ("Access is denied"),
+        // so a page that fails gets a few more tries.
+        for ($try = 1; $try <= 5; $try++) {
+            $response = app(Kernel::class)->handle(Request::create(config('scalar.site').$path));
+
+            if ($response->getStatusCode() < 500) {
+                break;
+            }
+
+            Sleep::for(300)->milliseconds();
+        }
 
         if ($response->getStatusCode() !== $expected) {
             throw new RuntimeException("The page $path has a mistake in it. Open it in your browser to see what is wrong.");

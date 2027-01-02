@@ -4,10 +4,13 @@ namespace Tests\Feature;
 
 use App\Models\Post;
 use Database\Seeders\WestluxPostSeeder;
+use ErrorException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\View;
+use Illuminate\Support\Sleep;
 use Tests\TestCase;
 
 class SaveWebsiteTest extends TestCase
@@ -96,6 +99,22 @@ class SaveWebsiteTest extends TestCase
         $this->artisan('site:save')->assertSuccessful();
         $this->assertFileDoesNotExist("$this->folder/work/new-shop/index.html");
         $this->assertFileDoesNotExist("$this->folder/storage/$picture");
+    }
+
+    public function test_it_tries_again_when_windows_refuses_a_file_for_a_moment(): void
+    {
+        Sleep::fake();
+        $refused = 0;
+        View::composer('pages.about', function () use (&$refused) {
+            if ($refused < 2) {
+                $refused++;
+                throw new ErrorException('rename(): Access is denied (code: 5)');
+            }
+        });
+
+        $this->artisan('site:save')->assertSuccessful();
+        $this->assertSame(2, $refused);
+        $this->assertFileExists("$this->folder/about/index.html");
     }
 
     public function test_it_stops_when_a_link_goes_nowhere(): void

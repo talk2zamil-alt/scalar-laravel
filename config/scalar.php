@@ -6,7 +6,7 @@ return [
     // The address of the live website. "php artisan site:save" uses it in links and for Google.
     'site' => 'https://scalar.ng',
 
-    // Where "php artisan site:save" puts the files for Netlify.
+    // Where "php artisan site:save" puts the files for Cloudflare.
     'save_to' => base_path('live/website'),
 
     // Your real number goes in the .env file as WHATSAPP_NUMBER,
